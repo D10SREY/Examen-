@@ -1,0 +1,55 @@
+<!-- Encabezado de la página -->
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Registro de Evento</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <!-- [formGroup] conecta el formulario con eventoForm del TypeScript; (ngSubmit) llama a crearEvento() -->
+  <form [formGroup]="eventoForm" (ngSubmit)="crearEvento()">
+
+    <!-- Nombre del evento -->
+    <ion-item>
+      <ion-input label="Nombre del evento" labelPlacement="floating" type="text" formControlName="nombre"></ion-input>
+    </ion-item>
+    <!-- Error: solo si es inválido y ya fue tocado -->
+    <ion-note color="danger" *ngIf="nombre.invalid && nombre.touched">
+      El nombre es obligatorio.
+    </ion-note>
+
+    <!-- Lugar -->
+    <ion-item>
+      <ion-input label="Lugar" labelPlacement="floating" type="text" formControlName="lugar"></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="lugar.invalid && lugar.touched">
+      <span *ngIf="lugar.errors?.['required']">El lugar es obligatorio.</span>
+      <span *ngIf="lugar.errors?.['minlength']">El lugar debe tener mínimo 5 caracteres.</span>
+    </ion-note>
+
+    <!-- Fecha del evento -->
+    <ion-item>
+      <ion-input label="Fecha del evento" labelPlacement="stacked" type="date" formControlName="fecha"></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="fecha.invalid && fecha.touched">
+      <span *ngIf="fecha.errors?.['required']">La fecha es obligatoria.</span>
+      <span *ngIf="fecha.errors?.['fechaPasada']">La fecha no puede ser anterior a hoy.</span>
+    </ion-note>
+
+    <!-- Capacidad de asistentes -->
+    <ion-item>
+      <ion-input label="Capacidad de asistentes" labelPlacement="floating" type="number" formControlName="capacidad"></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="capacidad.invalid && capacidad.touched">
+      <span *ngIf="capacidad.errors?.['required']">La capacidad es obligatoria.</span>
+      <span *ngIf="capacidad.errors?.['min']">La capacidad debe ser mayor a 10 personas.</span>
+    </ion-note>
+
+    <!-- Se bloquea mientras el formulario sea inválido -->
+    <ion-button type="submit" expand="block" class="ion-margin-top" [disabled]="eventoForm.invalid">
+      Crear evento
+    </ion-button>
+  </form>
+
+</ion-content>
